@@ -133,7 +133,6 @@ class Vitocal250A(unittest.TestCase):
         self.assertFalse(circuit.getReducedEnergySavingActive())
         self.assertEqual(circuit.getReducedEnergySavingReason(), "unknown")
         self.assertEqual(circuit.getReducedEnergySavingDemand(), "heating")
-        self.assertFalse(circuit.getSummerEcoActive())
         self.assertFalse(circuit.getForcedLastFromScheduleActive())
 
     def test_getPowerSummaryConsumptionDomesticHotWaterUnit(self):

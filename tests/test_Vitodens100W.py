@@ -75,5 +75,4 @@ class Vitodens100W(unittest.TestCase):
         self.assertFalse(circuit.getReducedEnergySavingActive())
         self.assertEqual(circuit.getReducedEnergySavingReason(), "noDemand")
         self.assertEqual(circuit.getReducedEnergySavingDemand(), "heating")
-        self.assertRaises(PyViCareNotSupportedFeatureError, circuit.getSummerEcoActive)
         self.assertRaises(PyViCareNotSupportedFeatureError, circuit.getForcedLastFromScheduleActive)

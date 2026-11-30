@@ -1071,11 +1071,6 @@ class HeatingCircuit(HeatingDeviceWithComponent):
         return str(self._getProgramProperty("reducedEnergySaving", "demand"))
 
     @handleNotSupported
-    def getSummerEcoActive(self) -> bool:
-        """Whether the summerEco program of the circuit is active."""
-        return bool(self._getProgramProperty("summerEco", "active"))
-
-    @handleNotSupported
     def getForcedLastFromScheduleActive(self) -> bool:
         """Whether the forcedLastFromSchedule program of the circuit is active."""
         return bool(self._getProgramProperty("forcedLastFromSchedule", "active"))
