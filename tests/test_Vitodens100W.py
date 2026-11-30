@@ -68,3 +68,12 @@ class Vitodens100W(unittest.TestCase):
         self.assertRaises(PyViCareNotSupportedFeatureError, self.device.getBurnerStopReasons)
         self.assertRaises(PyViCareNotSupportedFeatureError, self.device.getBurnerStopsAll, "normalStop")
         self.assertRaises(PyViCareNotSupportedFeatureError, self.device.getDomesticHotWaterBurnerStopsAll, "normalStop")
+
+    def test_getProgramStates(self):
+        # Only reducedEnergySaving is reported by this device.
+        circuit = self.device.circuits[0]
+        self.assertFalse(circuit.getReducedEnergySavingActive())
+        self.assertEqual(circuit.getReducedEnergySavingReason(), "noDemand")
+        self.assertEqual(circuit.getReducedEnergySavingDemand(), "heating")
+        self.assertRaises(PyViCareNotSupportedFeatureError, circuit.getSummerEcoActive)
+        self.assertRaises(PyViCareNotSupportedFeatureError, circuit.getForcedLastFromScheduleActive)

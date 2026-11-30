@@ -128,6 +128,14 @@ class Vitocal250A(unittest.TestCase):
         self.assertEqual(
             self.device.circuits[0].getFrostProtectionActive(), False)
 
+    def test_getProgramStates(self):
+        circuit = self.device.circuits[0]
+        self.assertFalse(circuit.getReducedEnergySavingActive())
+        self.assertEqual(circuit.getReducedEnergySavingReason(), "unknown")
+        self.assertEqual(circuit.getReducedEnergySavingDemand(), "heating")
+        self.assertFalse(circuit.getSummerEcoActive())
+        self.assertFalse(circuit.getForcedLastFromScheduleActive())
+
     def test_getPowerSummaryConsumptionDomesticHotWaterUnit(self):
         self.assertEqual(
             self.device.getPowerSummaryConsumptionDomesticHotWaterUnit(), "kilowattHour")
