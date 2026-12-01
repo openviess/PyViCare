@@ -1051,29 +1051,12 @@ class HeatingCircuit(HeatingDeviceWithComponent):
             "properties"]["status"]["value"]
         return status == 'on'
 
-    def _getProgramProperty(self, program: str, name: str):
-        return self.getProperty(f"heating.circuits.{self.circuit}.operating.programs.{program}")[
-            "properties"][name]["value"]
-
-    @handleNotSupported
-    def getReducedEnergySavingActive(self) -> bool:
-        """Whether the reducedEnergySaving program of the circuit is active."""
-        return bool(self._getProgramProperty("reducedEnergySaving", "active"))
-
-    @handleNotSupported
-    def getReducedEnergySavingReason(self) -> str:
-        """The reason the device reports for reducedEnergySaving, for example "unknown" or "noDemand"."""
-        return str(self._getProgramProperty("reducedEnergySaving", "reason"))
-
-    @handleNotSupported
-    def getReducedEnergySavingDemand(self) -> str:
-        """The demand the device reports for reducedEnergySaving, for example "heating"."""
-        return str(self._getProgramProperty("reducedEnergySaving", "demand"))
-
     @handleNotSupported
     def getForcedLastFromScheduleActive(self) -> bool:
         """Whether the forcedLastFromSchedule program of the circuit is active."""
-        return bool(self._getProgramProperty("forcedLastFromSchedule", "active"))
+        return bool(self.getProperty(
+            f"heating.circuits.{self.circuit}.operating.programs.forcedLastFromSchedule")[
+            "properties"]["active"]["value"])
 
     @handleNotSupported
     def getCirculationPumpActive(self):
