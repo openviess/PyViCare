@@ -1066,6 +1066,13 @@ class HeatingCircuit(HeatingDeviceWithComponent):
         return status == 'on'
 
     @handleNotSupported
+    def getForcedLastFromScheduleActive(self) -> bool:
+        """Whether the forcedLastFromSchedule program of the circuit is active."""
+        return bool(self.getProperty(
+            f"heating.circuits.{self.circuit}.operating.programs.forcedLastFromSchedule")[
+            "properties"]["active"]["value"])
+
+    @handleNotSupported
     def getCirculationPumpActive(self):
         status = self.getProperty(f"heating.circuits.{self.circuit}.circulation.pump")[
             "properties"]["status"]["value"]

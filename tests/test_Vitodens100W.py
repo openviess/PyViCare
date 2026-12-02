@@ -68,3 +68,6 @@ class Vitodens100W(unittest.TestCase):
         self.assertRaises(PyViCareNotSupportedFeatureError, self.device.getBurnerStopReasons)
         self.assertRaises(PyViCareNotSupportedFeatureError, self.device.getBurnerStopsAll, "normalStop")
         self.assertRaises(PyViCareNotSupportedFeatureError, self.device.getDomesticHotWaterBurnerStopsAll, "normalStop")
+
+    def test_getForcedLastFromScheduleActive(self):
+        self.assertRaises(PyViCareNotSupportedFeatureError, self.device.circuits[0].getForcedLastFromScheduleActive)
