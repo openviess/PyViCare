@@ -15,9 +15,8 @@ class FloorHeating(ZigbeeDevice):
 
 class FloorHeatingChannel(Device):
 
-    @handleNotSupported
     def getSerial(self) -> str:
-        return str(self.getProperty("device.name")["deviceId"])
+        return self.accessor.device_id
 
     @handleNotSupported
     def getName(self) -> str:
