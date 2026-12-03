@@ -54,3 +54,28 @@ class GenericDeviceTest(unittest.TestCase):
         self.assertEqual(
             self.service.setPropertyData[0]['action'], 'setCurve')
         self.assertEqual(self.service.setPropertyData[0]['data'], {'shift': -2, 'slope': 0.9})
+
+def test_getDeviceStatus():
+    device = HeatingDevice(
+        ViCareDeviceAccessor("[id]", "[serial]", "0"),
+        ViCareServiceMock(None, {
+            'data': [{
+                'feature': 'heating.device.status',
+                'properties': {'value': {'type': 'string', 'value': 'boiler load operation'}},
+            }],
+        }),
+    )
+    assert device.getDeviceStatus() == 'boiler load operation'
+
+
+def test_getBoilerOperatingPhase():
+    device = HeatingDevice(
+        ViCareDeviceAccessor("[id]", "[serial]", "0"),
+        ViCareServiceMock(None, {
+            'data': [{
+                'feature': 'heating.boiler.operating.phase',
+                'properties': {'value': {'type': 'string', 'value': 'refillIgnition'}},
+            }],
+        }),
+    )
+    assert device.getBoilerOperatingPhase() == 'refillIgnition'
