@@ -157,7 +157,6 @@ class TestForMissingProperties(unittest.TestCase):
             'heating.circuits.0.temperature',  # TODO: to analyse, from Vitodens 100W
             'heating.circuits.0.operating.programs.noDemand.hmiState',  # TODO: to analyse, from Vitodens 100W
             'heating.circuits.0.name',  # TODO: to analyse, from Vitodens 100W
-            'heating.circuits.0.zone.mode',  # TODO: to analyse, from Vitocal 250A
             'heating.configuration.dhw.temperature.dhwCylinder.max',  # TODO: to analyse, from Vitocal 333G
             'heating.dhw.configuration.pumps.circulation.parallelDhwHeating',  # TODO: to analyse, from Vitocal 262A
             'heating.dhw.configuration.pumps.circulation.parallelHygiene',  # TODO: to analyse, from Vitocal 262A
@@ -238,7 +237,6 @@ class TestForMissingProperties(unittest.TestCase):
             'tcu.features.eebus',
             'tcu.features.hems',
             'tcu.features.solarLog',
-            'tcu.features.wirelessRemoteController',
 
             # ventilation - not yet used
             'ventilation.control.filterChange',

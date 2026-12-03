@@ -602,6 +602,11 @@ class HeatingDevice(Device):
         return float(self.getProperty("heating.configuration.bufferCylinderSize")["properties"]["value"]["value"])
 
     @handleNotSupported
+    def getWirelessRemoteControllerActive(self) -> bool:
+        """Whether the wireless remote controller connectivity of the device is switched on."""
+        return bool(self.getProperty("tcu.features.wirelessRemoteController")["properties"]["active"]["value"])
+
+    @handleNotSupported
     def getBoilerSerial(self):
         return self.getProperty("heating.boiler.serial")["properties"]["value"]["value"]
 
@@ -1064,6 +1069,11 @@ class HeatingCircuit(HeatingDeviceWithComponent):
         status = self.getProperty(f"heating.circuits.{self.circuit}.frostprotection")[
             "properties"]["status"]["value"]
         return status == 'on'
+
+    @handleNotSupported
+    def getZoneModeActive(self) -> bool:
+        """Whether a zone is connected to the circuit."""
+        return bool(self.getProperty(f"heating.circuits.{self.circuit}.zone.mode")["properties"]["active"]["value"])
 
     @handleNotSupported
     def getForcedLastFromScheduleActive(self) -> bool:
