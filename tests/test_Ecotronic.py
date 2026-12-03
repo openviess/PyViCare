@@ -56,6 +56,15 @@ class Ecotronic(unittest.TestCase):
     def test_getFuelUnit(self):
         self.assertEqual(self.device.getFuelUnit(), "kg")
 
+    def test_getFuelCurrent(self):
+        self.assertEqual(self.device.getFuelCurrent(), 2901)
+
+    def test_getFuelCapacity(self):
+        self.assertEqual(self.device.getFuelCapacity(), 6500)
+
+    def test_getFuelMinimal(self):
+        self.assertEqual(self.device.getFuelMinimal(), 500)
+
     def test_getAshLevel(self):
         self.assertEqual(self.device.getAshLevel(), 43.7)
 

@@ -1621,6 +1621,60 @@
       "apiVersion": 1,
       "commands": {},
       "deviceId": "0",
+      "feature": "heating.configuration.fuel.capacity",
+      "gatewayId": "################",
+      "isEnabled": true,
+      "isReady": true,
+      "properties": {
+        "value": {
+          "type": "number",
+          "unit": "kg",
+          "value": 6500
+        }
+      },
+      "timestamp": "2025-02-13T17:52:28.209Z",
+      "uri": "https://api.viessmann-climatesolutions.com/iot/v1/features/installations/#######/gateways/################/devices/0/features/heating.configuration.fuel.capacity"
+    },
+    {
+      "apiVersion": 1,
+      "commands": {},
+      "deviceId": "0",
+      "feature": "heating.device.fuel.current",
+      "gatewayId": "################",
+      "isEnabled": true,
+      "isReady": true,
+      "properties": {
+        "value": {
+          "type": "number",
+          "unit": "kg",
+          "value": 2901
+        }
+      },
+      "timestamp": "2025-02-13T17:52:28.209Z",
+      "uri": "https://api.viessmann-climatesolutions.com/iot/v1/features/installations/#######/gateways/################/devices/0/features/heating.device.fuel.current"
+    },
+    {
+      "apiVersion": 1,
+      "commands": {},
+      "deviceId": "0",
+      "feature": "heating.device.fuel.minimal",
+      "gatewayId": "################",
+      "isEnabled": true,
+      "isReady": true,
+      "properties": {
+        "value": {
+          "type": "number",
+          "unit": "kg",
+          "value": 500
+        }
+      },
+      "timestamp": "2025-02-13T17:52:28.209Z",
+      "uri": "https://api.viessmann-climatesolutions.com/iot/v1/features/installations/#######/gateways/################/devices/0/features/heating.device.fuel.minimal"
+    },
+    {
+      "apiVersion": 1,
+      "commands": {},
+      "deviceId": "0",
       "feature": "heating.configuration.fuel.need",
       "gatewayId": "################",
       "isEnabled": true,
