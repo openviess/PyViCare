@@ -33,6 +33,13 @@ class Vitocal200(unittest.TestCase):
         self.assertRaises(PyViCareNotSupportedFeatureError,
                           self.device.getDomesticHotWaterHygieneTriggerWeekdays)
 
+    def test_activateDomesticHotWaterHygieneFallback(self):
+        # This device serves only activate, not setActive.
+        self.device.activateDomesticHotWaterHygiene()
+        self.assertEqual(self.service.setPropertyData[0]['property_name'], 'heating.dhw.hygiene')
+        self.assertEqual(self.service.setPropertyData[0]['action'], 'activate')
+        self.assertEqual(self.service.setPropertyData[0]['data'], {})
+
     def test_setDomesticHotWaterHygieneEnabledFallback(self):
         # This device serves only enable/disable, not setEnabled.
         self.device.setDomesticHotWaterHygieneEnabled(True)

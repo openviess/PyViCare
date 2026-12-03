@@ -529,6 +529,20 @@ class HeatingDevice(Device):
             return self.setProperty("heating.dhw.hygiene", "setEnabled", {'enabled': enabled})
         return self.setProperty("heating.dhw.hygiene", "enable" if enabled else "disable", {})
 
+    @handleAPICommandErrors
+    def activateDomesticHotWaterHygiene(self) -> Any:
+        """Start a hygiene heat-up now, outside its trigger time.
+
+        As with setDomesticHotWaterHygieneEnabled, the newer `setActive` is
+        preferred and the older parameterless `activate` is the fallback. The
+        device accepts it only while the function is enabled.
+        """
+        feature = self.getProperty("heating.dhw.hygiene")
+        commands = feature.get("commands") or {}
+        if "setActive" in commands:
+            return self.setProperty("heating.dhw.hygiene", "setActive", {'active': True})
+        return self.setProperty("heating.dhw.hygiene", "activate", {})
+
     @handleNotSupported
     def getDomesticHotWaterHygieneTriggerStartHour(self) -> int:
         """Hour at which the hygiene heat-up starts.
@@ -1050,6 +1064,13 @@ class HeatingCircuit(HeatingDeviceWithComponent):
         status = self.getProperty(f"heating.circuits.{self.circuit}.frostprotection")[
             "properties"]["status"]["value"]
         return status == 'on'
+
+    @handleNotSupported
+    def getForcedLastFromScheduleActive(self) -> bool:
+        """Whether the forcedLastFromSchedule program of the circuit is active."""
+        return bool(self.getProperty(
+            f"heating.circuits.{self.circuit}.operating.programs.forcedLastFromSchedule")[
+            "properties"]["active"]["value"])
 
     @handleNotSupported
     def getCirculationPumpActive(self):
