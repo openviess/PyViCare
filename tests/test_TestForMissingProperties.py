@@ -96,7 +96,6 @@ class TestForMissingProperties(unittest.TestCase):
             'device.type',
             'device.variant',
             'heating.boiler.pumps.internal.current',
-            'heating.boiler.temperature.current',
             'heating.compressors.0.heater.crankcase',
             'heating.configuration.heatingRod.dhw',
             'heating.configuration.heatingRod.heating',
@@ -120,13 +119,8 @@ class TestForMissingProperties(unittest.TestCase):
             'heating.calculated.temperature.outside',
             'heating.circuits.0.configuration.summerEco.absolute',
             'heating.configuration.bufferCylinderSize',
-            'heating.configuration.centralHeatingCylinderSize',
             'heating.configuration.dhwCylinderPump',
-            'heating.configuration.dhwCylinderSize',
-            'heating.configuration.houseHeatingLoad',
-            'heating.configuration.houseOrientation',
             'heating.configuration.internalPumps',
-            'heating.configuration.pressure.total',
             'heating.dhw.scaldProtection',
 
             # heating - not yet used
