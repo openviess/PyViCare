@@ -98,6 +98,11 @@ class Vitodens200W_B2HF(unittest.TestCase):
     def test_getBufferCylinderSize(self):
         self.assertEqual(self.device.getBufferCylinderSize(), 300)
 
+    def test_getStatistics(self):
+        self.assertEqual(self.device.getIgnitionTimeSteps(), [0, 0, 0, 3, 38, 2, 0, 0, 0, 0])
+        self.assertEqual(self.device.getMonitoringIonization(), [0, 0, 0, 4, 0, 0, 0])
+        self.assertEqual(self.device.getWaterPressurePeaks(), [0, 0, 0, 0])
+
     def test_getBurnerStops(self):
         reasons = self.device.getBurnerStopReasons()
         self.assertEqual(len(reasons), 14)

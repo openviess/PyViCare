@@ -7,6 +7,16 @@ from PyViCare.PyViCareHeatingDevice import (
 )
 from PyViCare.PyViCareUtils import handleNotSupported
 
+# Classes of the statistics features (device.timeseries.ignitionTimeSteps, ...),
+# reported as countOne, countTwo, ... Viessmann does not document the class limits.
+_STATISTICS_CLASSES = ("One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten")
+
+
+def _statistics_counts(feature: Any) -> list[int]:
+    properties = feature["properties"]
+    return [int(properties[f"count{name}"]["value"]) for name in _STATISTICS_CLASSES
+            if f"count{name}" in properties]
+
 
 def _burner_stop_reasons(feature: Any) -> list[str]:
     # Every reason comes as "<reason>AllStops"; "timeAllStops" is no reason.
@@ -336,6 +346,19 @@ class GazBoiler(HeatingDevice):
     @handleNotSupported
     def getDomesticHotWaterBurnerStopsAll(self, reason: str) -> int:
         return int(self.getProperty("device.timeseries.dhw.burner.stops")["properties"][f"{reason}AllStops"]["value"])
+
+    # Frequencies in statistical classes, first class first:
+    @handleNotSupported
+    def getIgnitionTimeSteps(self) -> list[int]:
+        return _statistics_counts(self.getProperty("device.timeseries.ignitionTimeSteps"))
+
+    @handleNotSupported
+    def getMonitoringIonization(self) -> list[int]:
+        return _statistics_counts(self.getProperty("device.timeseries.monitoringIonization"))
+
+    @handleNotSupported
+    def getWaterPressurePeaks(self) -> list[int]:
+        return _statistics_counts(self.getProperty("device.timeseries.water.pressure.peaks"))
 
 
 class GazBurner(HeatingDeviceWithComponent):
