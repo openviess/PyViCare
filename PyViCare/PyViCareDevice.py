@@ -37,6 +37,10 @@ class Device:
         return list[Any](self.getProperty("device.messages.errors.raw")["properties"]["entries"]["value"])
 
     @handleNotSupported
+    def getDeviceStatus(self) -> str:
+        return str(self.getProperty("heating.device.status")["properties"]["value"]["value"])
+
+    @handleNotSupported
     def getDeviceStatusMessages(self) -> list[Any]:
         return list[Any](self.getProperty("device.messages.status.raw")["properties"]["entries"]["value"])
 
