@@ -16,6 +16,9 @@ class Vitocal200ASystemController(unittest.TestCase):
     def test_getAvailableCircuits(self):
         self.assertEqual(self.device.getAvailableCircuits(), ['0'])
 
+    def test_getWirelessRemoteControllerActive(self):
+        self.assertTrue(self.device.getWirelessRemoteControllerActive())
+
     def test_getActiveMode(self):
         self.assertEqual(self.device.circuits[0].getActiveMode(), 'heating')
 

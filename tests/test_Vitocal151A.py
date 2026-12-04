@@ -12,6 +12,9 @@ class Vitocal200(unittest.TestCase):
         self.service = ViCareServiceMock('response/Vitocal151A.json')
         self.device = HeatPump(self.accessor, self.service)
 
+    def test_getZoneModeActive(self):
+        self.assertFalse(self.device.getCircuit(0).getZoneModeActive())
+
     def test_getPowerConsumptionCooling(self):
         self.assertEqual(self.device.getPowerConsumptionCoolingUnit(), "kilowattHour")
         self.assertEqual(self.device.getPowerConsumptionCoolingToday(), 0)
