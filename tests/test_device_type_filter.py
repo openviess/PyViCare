@@ -32,6 +32,10 @@ INSTALLATIONS_OBNG = {
                  "status": "Online", "deviceType": "roomControl",
                  "roles": ["type:OBNG", "type:virtual;smartRoomControl"],
                  "createdAt": "2024-01-01T00:00:00.000Z"},
+                {"id": "3", "modelId": "E3_VitosetAqua_1121", "status": "Online",
+                 "deviceType": "WaterSoftener",
+                 "roles": ["type:E3", "type:product;VitosetAqua", "type:water;softener"],
+                 "createdAt": "2024-01-01T00:00:00.000Z"},
             ],
         }],
     }]
@@ -55,8 +59,11 @@ class DeviceTypeFilterTest(unittest.TestCase):
     def test_outdoor_unit_is_kept(self):
         self.assertIn("OBNG_OCU", self.models())
 
+    def test_water_softener_is_kept(self):
+        self.assertIn("E3_VitosetAqua_1121", self.models())
+
     def test_indoor_unit_is_dropped(self):
         self.assertNotIn("OBNG_HIOU", self.models())
 
     def test_all_devices_is_unfiltered(self):
-        self.assertEqual(len(self.vicare.all_devices), 4)
+        self.assertEqual(len(self.vicare.all_devices), 5)

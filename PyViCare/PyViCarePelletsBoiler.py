@@ -62,6 +62,18 @@ class PelletsBoiler(HeatingDevice):
         return str(self.getProperty('heating.configuration.fuel.need')['properties']['value']['unit'])
 
     @handleNotSupported
+    def getFuelCurrent(self):
+        return self.getProperty('heating.device.fuel.current')['properties']['value']['value']
+
+    @handleNotSupported
+    def getFuelMinimal(self):
+        return self.getProperty('heating.device.fuel.minimal')['properties']['value']['value']
+
+    @handleNotSupported
+    def getFuelCapacity(self):
+        return self.getProperty('heating.configuration.fuel.capacity')['properties']['value']['value']
+
+    @handleNotSupported
     def getBoilerState(self):
         return self.getProperty('heating.boiler.operating.phase')['properties']['value']['value']
 
