@@ -80,15 +80,5 @@ class Vitocal222S(unittest.TestCase):
     def test_getBufferCylinderSize(self):
         self.assertEqual(self.device.getBufferCylinderSize(), 0)
 
-    def test_getConfiguration(self):
-        self.assertEqual(self.device.getCentralHeatingCylinderSize(), 0)
-        self.assertEqual(self.device.getDomesticHotWaterCylinderSize(), 0)
-        self.assertEqual(self.device.getHouseHeatingLoad(), 0)
-        self.assertEqual(self.device.getHouseOrientationHorizontal(), 0)
-        self.assertEqual(self.device.getHouseOrientationVertical(), 0)
-
-    def test_getPrimaryCircuitTargetTemperature(self):
-        self.assertEqual(self.device.getPrimaryCircuitTargetTemperature(), 24.8)
-
     def test_getExternalLockActive_disabled(self):
         self.assertRaises(PyViCareNotSupportedFeatureError, self.device.getExternalLockActive)

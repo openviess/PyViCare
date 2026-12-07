@@ -601,29 +601,6 @@ class HeatingDevice(Device):
         """
         return float(self.getProperty("heating.configuration.bufferCylinderSize")["properties"]["value"]["value"])
 
-    @handleNotSupported
-    def getCentralHeatingCylinderSize(self) -> float:
-        """Configured size of the central heating cylinder, in litres (commissioning parameter)."""
-        return float(self.getProperty("heating.configuration.centralHeatingCylinderSize")["properties"]["value"]["value"])
-
-    @handleNotSupported
-    def getDomesticHotWaterCylinderSize(self) -> float:
-        """Configured size of the domestic hot water cylinder, in litres (commissioning parameter)."""
-        return float(self.getProperty("heating.configuration.dhwCylinderSize")["properties"]["value"]["value"])
-
-    @handleNotSupported
-    def getHouseHeatingLoad(self) -> float:
-        """Configured heating load of the house, in kWh per square metre and year."""
-        return float(self.getProperty("heating.configuration.houseHeatingLoad")["properties"]["value"]["value"])
-
-    @handleNotSupported
-    def getHouseOrientationHorizontal(self) -> float:
-        return float(self.getProperty("heating.configuration.houseOrientation")["properties"]["horizontal"]["value"])
-
-    @handleNotSupported
-    def getHouseOrientationVertical(self) -> float:
-        return float(self.getProperty("heating.configuration.houseOrientation")["properties"]["vertical"]["value"])
-
     # Configured system pressure (heating.configuration.pressure.total), in bar:
     @handleNotSupported
     def getDefaultPressure(self) -> float:
@@ -640,14 +617,6 @@ class HeatingDevice(Device):
     @handleNotSupported
     def getPressureErrorThreshold(self) -> float:
         return float(self.getProperty("heating.configuration.pressure.total")["properties"]["errorThreshold"]["value"])
-
-    @handleNotSupported
-    def getPrimaryCircuitTargetTemperature(self) -> float:
-        """Set temperature of the primary heating circuit (`heating.boiler.temperature.current`).
-
-        Despite the feature name this is a set point, not a measured boiler temperature.
-        """
-        return float(self.getProperty("heating.boiler.temperature.current")["properties"]["value"]["value"])
 
     @handleNotSupported
     def getBoilerSerial(self):

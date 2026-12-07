@@ -71,7 +71,6 @@ class Vitodens100W(unittest.TestCase):
 
     def test_getConfiguredPressure_notSupported(self):
         self.assertRaises(PyViCareNotSupportedFeatureError, self.device.getDefaultPressure)
-        self.assertRaises(PyViCareNotSupportedFeatureError, self.device.getPrimaryCircuitTargetTemperature)
 
     def test_getForcedLastFromScheduleActive(self):
         self.assertRaises(PyViCareNotSupportedFeatureError, self.device.circuits[0].getForcedLastFromScheduleActive)
