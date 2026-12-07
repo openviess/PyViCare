@@ -126,7 +126,6 @@ class TestForMissingProperties(unittest.TestCase):
             'heating.configuration.houseHeatingLoad',
             'heating.configuration.houseOrientation',
             'heating.configuration.internalPumps',
-            'heating.configuration.pressure.total',
             'heating.dhw.scaldProtection',
 
             # heating - not yet used

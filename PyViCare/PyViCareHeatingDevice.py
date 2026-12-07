@@ -601,6 +601,23 @@ class HeatingDevice(Device):
         """
         return float(self.getProperty("heating.configuration.bufferCylinderSize")["properties"]["value"]["value"])
 
+    # Configured system pressure (heating.configuration.pressure.total), in bar:
+    @handleNotSupported
+    def getDefaultPressure(self) -> float:
+        return float(self.getProperty("heating.configuration.pressure.total")["properties"]["defaultPressure"]["value"])
+
+    @handleNotSupported
+    def getNormalPressureDelta(self) -> float:
+        return float(self.getProperty("heating.configuration.pressure.total")["properties"]["normalPressureDelta"]["value"])
+
+    @handleNotSupported
+    def getMaximumPressure(self) -> float:
+        return float(self.getProperty("heating.configuration.pressure.total")["properties"]["maximumPressure"]["value"])
+
+    @handleNotSupported
+    def getPressureErrorThreshold(self) -> float:
+        return float(self.getProperty("heating.configuration.pressure.total")["properties"]["errorThreshold"]["value"])
+
     @handleNotSupported
     def getBoilerSerial(self):
         return self.getProperty("heating.boiler.serial")["properties"]["value"]["value"]
