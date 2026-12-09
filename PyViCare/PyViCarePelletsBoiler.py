@@ -78,6 +78,22 @@ class PelletsBoiler(HeatingDevice):
         return self.getProperty('heating.boiler.operating.phase')['properties']['value']['value']
 
     @handleNotSupported
+    def getBoilerTargetTemperature(self):
+        return self.getProperty("heating.boiler.temperature")["properties"]["value"]["value"]
+
+    @handleNotSupported
+    def getDeviceStatus(self) -> str:
+        return str(self.getProperty("heating.device.status")["properties"]["value"]["value"])
+
+    @handleNotSupported
+    def getChargingScheme(self) -> str:
+        return str(self.getProperty("heating.device.chargingScheme")["properties"]["value"]["value"])
+
+    @handleNotSupported
+    def getSuctionModuleHours(self) -> float:
+        return float(self.getProperty("heating.suctionModule.statistics")["properties"]["hours"]["value"])
+
+    @handleNotSupported
     def getBoilerCuircuitPumpStatus(self):
         return self.getProperty('heating.boiler.pumps.circuit')['properties']['status']['value']
     @handleNotSupported
