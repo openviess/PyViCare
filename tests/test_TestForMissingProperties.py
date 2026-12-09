@@ -188,6 +188,7 @@ class TestForMissingProperties(unittest.TestCase):
             'fuelCell.statistics',
             'heating.bufferCylinder.hysteresis',
             'heating.burners.0.preConditions',
+            'heating.burners.0.manualActivation',
             'heating.circuits.0.circulation.secondaryPump',
             'heating.dhw.pumps.secondary',
             'heating.increasedReturn.temperature',
@@ -338,6 +339,7 @@ class TestForMissingProperties(unittest.TestCase):
             'heating.dhw.comfort',
             'heating.circuits.0.operating.programs.summerEco',
             'heating.buffer.sensors.temperature.top',
+            'heating.buffer.sensors.temperature.midTop',  # deprecated alias of heating.bufferCylinder.sensors.temperature.midTop
             'heating.configuration.dhw.temperature.dhwCylinder.max',
             'ventilation.operating.programs.comfort',
             'ventilation.operating.programs.eco',
