@@ -742,6 +742,40 @@
     {
       "apiVersion": 1,
       "commands": {
+        "setName": {
+          "isExecutable": true,
+          "name": "setName",
+          "params": {
+            "name": {
+              "constraints": {
+                "maxLength": 20,
+                "minLength": 1
+              },
+              "required": true,
+              "type": "string"
+            }
+          },
+          "uri": "https://api.viessmann-climatesolutions.com/iot/v2/features/installations/######/gateways/################/devices/0/features/heating.circuits.0.name/commands/setName"
+        }
+      },
+      "components": [],
+      "deviceId": "0",
+      "feature": "heating.circuits.0.name",
+      "gatewayId": "################",
+      "isEnabled": true,
+      "isReady": true,
+      "properties": {
+        "name": {
+          "type": "string",
+          "value": ""
+        }
+      },
+      "timestamp": "2026-12-05T23:16:13.489Z",
+      "uri": "https://api.viessmann-climatesolutions.com/iot/v2/features/installations/######/gateways/################/devices/0/features/heating.circuits.0.name"
+    },
+    {
+      "apiVersion": 1,
+      "commands": {
         "setMode": {
           "isExecutable": true,
           "name": "setMode",
@@ -1520,40 +1554,6 @@
       },
       "timestamp": "2026-12-09T09:45:34.967Z",
       "uri": "https://api.viessmann-climatesolutions.com/iot/v2/features/installations/######/gateways/################/devices/0/features/heating.suctionModule.statistics"
-    },
-    {
-      "apiVersion": 1,
-      "commands": {
-        "setName": {
-          "isExecutable": true,
-          "name": "setName",
-          "params": {
-            "name": {
-              "constraints": {
-                "maxLength": 20,
-                "minLength": 1
-              },
-              "required": true,
-              "type": "string"
-            }
-          },
-          "uri": "https://api.viessmann-climatesolutions.com/iot/v2/features/installations/######/gateways/################/devices/0/features/heating.circuits.0.name/commands/setName"
-        }
-      },
-      "components": [],
-      "deviceId": "0",
-      "feature": "heating.circuits.0.name",
-      "gatewayId": "################",
-      "isEnabled": true,
-      "isReady": true,
-      "properties": {
-        "name": {
-          "type": "string",
-          "value": ""
-        }
-      },
-      "timestamp": "2026-12-05T23:16:13.489Z",
-      "uri": "https://api.viessmann-climatesolutions.com/iot/v2/features/installations/######/gateways/################/devices/0/features/heating.circuits.0.name"
     }
   ]
 }
