@@ -82,10 +82,6 @@ class PelletsBoiler(HeatingDevice):
         return self.getProperty("heating.boiler.temperature")["properties"]["value"]["value"]
 
     @handleNotSupported
-    def getDeviceStatus(self) -> str:
-        return str(self.getProperty("heating.device.status")["properties"]["value"]["value"])
-
-    @handleNotSupported
     def getChargingScheme(self) -> str:
         return str(self.getProperty("heating.device.chargingScheme")["properties"]["value"]["value"])
 
