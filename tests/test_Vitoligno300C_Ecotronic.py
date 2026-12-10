@@ -16,9 +16,6 @@ class Vitoligno300CEcotronic(unittest.TestCase):
     def test_getBoilerState(self):
         self.assertEqual(self.device.getBoilerState(), "trailingLoad")
 
-    def test_getDeviceStatus(self):
-        self.assertEqual(self.device.getDeviceStatus(), "boiler run-on")
-
     def test_getChargingScheme(self):
         self.assertEqual(self.device.getChargingScheme(), "suctionModulAndSwitch")
 

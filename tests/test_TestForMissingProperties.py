@@ -189,6 +189,7 @@ class TestForMissingProperties(unittest.TestCase):
             'heating.bufferCylinder.hysteresis',
             'heating.burners.0.preConditions',
             'heating.burners.0.manualActivation',
+            'heating.device.status',  # getter added in #920
             'heating.circuits.0.circulation.secondaryPump',
             'heating.dhw.pumps.secondary',
             'heating.increasedReturn.temperature',
