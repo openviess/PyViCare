@@ -298,6 +298,14 @@ class HeatingDevice(Device):
         }
 
     @handleNotSupported
+    def getSolarStatus(self) -> str:
+        return str(self.getProperty("heating.solar.status")["properties"]["value"]["value"])
+
+    @handleNotSupported
+    def getSolarRechargeSuppression(self) -> bool:
+        return bool(self.getProperty("heating.solar.rechargeSuppression")["properties"]["status"]["value"] == "on")
+
+    @handleNotSupported
     def getSolarCollectorTemperature(self):
         return self.getProperty("heating.solar.sensors.temperature.collector")["properties"]["value"]["value"]
 

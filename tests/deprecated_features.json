@@ -1,8 +1,8 @@
 {
   "_meta": {
     "description": "Known deprecated Viessmann API features, merged from test data and device dumps.",
-    "updated": "2026-11-23",
-    "feature_count": 118
+    "updated": "2026-12-10",
+    "feature_count": 119
   },
   "features": {
     "heating.buffer.hysteresis": {
@@ -37,6 +37,15 @@
         "Vitocal250A_NoiseReduction.json"
       ]
     },
+    "heating.buffer.sensors.temperature.midTop": {
+      "removalDate": "2024-09-15",
+      "info": "replaced by heating.bufferCylinder.sensors.temperature.midTop",
+      "firstSeenIn": "Vitoligno300C_Ecotronic.json",
+      "firstSeenOn": "2026-12-10",
+      "sources": [
+        "Vitoligno300C_Ecotronic.json"
+      ]
+    },
     "heating.buffer.sensors.temperature.top": {
       "removalDate": "2024-09-15",
       "info": "replaced by heating.bufferCylinder.sensors.temperature.top",
@@ -48,7 +57,8 @@
         "Vitocal200S-with-Vitovent300W.json",
         "Vitocal200S_AWB-M-E-AC-201.D10.json",
         "Vitocal333G-with-Vitovent300F.json",
-        "dump:device_0_features.json"
+        "dump:device_0_features.json",
+        "Vitoligno300C_Ecotronic.json"
       ]
     },
     "heating.circuits.0.operating.programs.noDemand": {
@@ -281,7 +291,8 @@
         "Vitocal200A_SystemController.json",
         "Vitocal250A_TwoCircuits.json",
         "Vitocal262A_T2H-R290.json",
-        "Vitocal250A_NoiseReduction.json"
+        "Vitocal250A_NoiseReduction.json",
+        "Vitoligno300C_Ecotronic.json"
       ]
     },
     "heating.dhw.comfort": {
