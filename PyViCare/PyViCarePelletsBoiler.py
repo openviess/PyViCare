@@ -75,7 +75,7 @@ class PelletsBoiler(HeatingDevice):
 
     @handleNotSupported
     def getBoilerState(self):
-        return self.getProperty('heating.boiler.operating.phase')['properties']['value']['value']
+        return self.getBoilerOperatingPhase()
 
     @handleNotSupported
     def getBoilerTargetTemperature(self):
