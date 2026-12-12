@@ -18,6 +18,7 @@ from PyViCare.PyViCareAbstractOAuthManager import (
 from PyViCare.PyViCareUtils import (
     PyViCareBrowserOAuthTimeoutReachedError,
     PyViCareInvalidCredentialsError,
+    open_private_file,
 )
 
 logger = logging.getLogger(__name__)
@@ -88,7 +89,7 @@ class ViCareBrowserOAuthManager(AbstractViCareOAuthManager):
         if oauth_session.token is None:
             raise PyViCareInvalidCredentialsError()
 
-        logger.debug("Token received: %s", oauth_session.token)
+        logger.debug("Token received, expires at %s", oauth_session.token.get("expires_at"))
         self.__storeToken(oauth_session.token)
         logger.info("New token created")
         return oauth_session
@@ -97,7 +98,7 @@ class ViCareBrowserOAuthManager(AbstractViCareOAuthManager):
         if self.token_file is None:
             return
 
-        with open(self.token_file, mode='w') as json_file:
+        with open_private_file(self.token_file, mode='w') as json_file:
             json.dump(token, json_file)
             logger.info("Token stored to file")
 
