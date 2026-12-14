@@ -55,6 +55,7 @@ class GenericDeviceTest(unittest.TestCase):
             self.service.setPropertyData[0]['action'], 'setCurve')
         self.assertEqual(self.service.setPropertyData[0]['data'], {'shift': -2, 'slope': 0.9})
 
+
 def test_getDeviceStatus():
     device = HeatingDevice(
         ViCareDeviceAccessor("[id]", "[serial]", "0"),
