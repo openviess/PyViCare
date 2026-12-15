@@ -671,6 +671,14 @@ class HeatingDevice(Device):
     def getBoilerTemperature(self):
         return self.getProperty("heating.boiler.sensors.temperature.main")["properties"]["value"]["value"]
 
+    @handleNotSupported
+    def getBoilerOperatingPhase(self) -> str:
+        return str(self.getProperty("heating.boiler.operating.phase")["properties"]["value"]["value"])
+
+    @handleNotSupported
+    def getDeviceStatus(self) -> str:
+        return str(self.getProperty("heating.device.status")["properties"]["value"]["value"])
+
     # Heat production summary for Heating:
     @handleNotSupported
     def getHeatProductionSummaryHeatingUnit(self) -> str:
