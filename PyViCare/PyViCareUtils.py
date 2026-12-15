@@ -1,3 +1,4 @@
+import os
 from collections.abc import Callable
 from datetime import datetime, timedelta
 from functools import wraps
@@ -18,6 +19,27 @@ def isSupported(method: Callable) -> bool:
         return bool(result != 'error')
     except PyViCareNotSupportedFeatureError:
         return False
+
+
+def open_private_file(path: str, mode: str = "w"):
+    """Open a file for writing that only the current user can read.
+
+    Token files hold the refresh token, which grants full API access, so they
+    are created with 0600 instead of the umask default (often 0644). An
+    existing file is tightened too, since the mode only applies on creation.
+    """
+    flags = os.O_WRONLY | os.O_CREAT | os.O_TRUNC | getattr(os, "O_BINARY", 0)
+    fd = os.open(path, flags, 0o600)
+    restrict_to_owner(path)
+    return os.fdopen(fd, mode)
+
+
+def restrict_to_owner(path: str) -> None:
+    """Best effort, some file systems have no POSIX modes."""
+    try:
+        os.chmod(path, 0o600)
+    except OSError:
+        pass
 
 
 def time_as_delta(date_time: datetime) -> timedelta:
