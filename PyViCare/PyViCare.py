@@ -74,7 +74,7 @@ class PyViCare:
     SUPPORTED_DEVICE_TYPES: ClassVar[list[str]] = [
         "heating", "zigbee", "vitoconnect", "electricityStorage",
         "tcu", "ventilation", "roomControl", "systemController",
-        "outdoorUnit",
+        "outdoorUnit", "WaterSoftener",
     ]
 
     def __extract_all_devices(self):

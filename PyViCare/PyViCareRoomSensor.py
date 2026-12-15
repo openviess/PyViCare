@@ -4,9 +4,8 @@ from PyViCare.PyViCareUtils import handleNotSupported
 
 class RoomSensor(ZigbeeBatteryDevice):
 
-    @handleNotSupported
     def getSerial(self) -> str:
-        return str(self.getProperty("device.sensors.temperature")["deviceId"])
+        return self.accessor.device_id
 
     @handleNotSupported
     def getTemperature(self) -> float:

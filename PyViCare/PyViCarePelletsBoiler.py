@@ -62,8 +62,32 @@ class PelletsBoiler(HeatingDevice):
         return str(self.getProperty('heating.configuration.fuel.need')['properties']['value']['unit'])
 
     @handleNotSupported
+    def getFuelCurrent(self):
+        return self.getProperty('heating.device.fuel.current')['properties']['value']['value']
+
+    @handleNotSupported
+    def getFuelMinimal(self):
+        return self.getProperty('heating.device.fuel.minimal')['properties']['value']['value']
+
+    @handleNotSupported
+    def getFuelCapacity(self):
+        return self.getProperty('heating.configuration.fuel.capacity')['properties']['value']['value']
+
+    @handleNotSupported
     def getBoilerState(self):
         return self.getBoilerOperatingPhase()
+
+    @handleNotSupported
+    def getBoilerTargetTemperature(self):
+        return self.getProperty("heating.boiler.temperature")["properties"]["value"]["value"]
+
+    @handleNotSupported
+    def getChargingScheme(self) -> str:
+        return str(self.getProperty("heating.device.chargingScheme")["properties"]["value"]["value"])
+
+    @handleNotSupported
+    def getSuctionModuleHours(self) -> float:
+        return float(self.getProperty("heating.suctionModule.statistics")["properties"]["hours"]["value"])
 
     @handleNotSupported
     def getBoilerCuircuitPumpStatus(self):

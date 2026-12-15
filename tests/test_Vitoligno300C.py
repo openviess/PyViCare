@@ -11,11 +11,14 @@ class Vitoligno300C(unittest.TestCase):
         self.service = ViCareServiceMock('response/Vitoligno300C.json')
         self.device = PelletsBoiler(self.accessor, self.service)
 
-    def test_getBoilerOperatingPhase(self):
-        self.assertEqual(self.device.getBoilerOperatingPhase(), "refillIgnition")
+    def test_getFuelCurrent(self):
+        self.assertEqual(self.device.getFuelCurrent(), 963)
 
-    def test_getBoilerState(self):
-        self.assertEqual(self.device.getBoilerState(), "refillIgnition")
+    def test_getFuelMinimal(self):
+        self.assertEqual(self.device.getFuelMinimal(), 250)
 
-    def test_getDeviceStatus(self):
-        self.assertEqual(self.device.getDeviceStatus(), "boiler ignite, recharge")
+    def test_getFuelCapacity(self):
+        self.assertEqual(self.device.getFuelCapacity(), 2000)
+
+    def test_getFuelNeed(self):
+        self.assertEqual(self.device.getFuelNeed(), 4922)

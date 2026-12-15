@@ -298,6 +298,14 @@ class HeatingDevice(Device):
         }
 
     @handleNotSupported
+    def getSolarStatus(self) -> str:
+        return str(self.getProperty("heating.solar.status")["properties"]["value"]["value"])
+
+    @handleNotSupported
+    def getSolarRechargeSuppression(self) -> bool:
+        return bool(self.getProperty("heating.solar.rechargeSuppression")["properties"]["status"]["value"] == "on")
+
+    @handleNotSupported
     def getSolarCollectorTemperature(self):
         return self.getProperty("heating.solar.sensors.temperature.collector")["properties"]["value"]["value"]
 
@@ -600,6 +608,23 @@ class HeatingDevice(Device):
         buffer cylinder is present.
         """
         return float(self.getProperty("heating.configuration.bufferCylinderSize")["properties"]["value"]["value"])
+
+    # Configured system pressure (heating.configuration.pressure.total), in bar:
+    @handleNotSupported
+    def getDefaultPressure(self) -> float:
+        return float(self.getProperty("heating.configuration.pressure.total")["properties"]["defaultPressure"]["value"])
+
+    @handleNotSupported
+    def getNormalPressureDelta(self) -> float:
+        return float(self.getProperty("heating.configuration.pressure.total")["properties"]["normalPressureDelta"]["value"])
+
+    @handleNotSupported
+    def getMaximumPressure(self) -> float:
+        return float(self.getProperty("heating.configuration.pressure.total")["properties"]["maximumPressure"]["value"])
+
+    @handleNotSupported
+    def getPressureErrorThreshold(self) -> float:
+        return float(self.getProperty("heating.configuration.pressure.total")["properties"]["errorThreshold"]["value"])
 
     @handleNotSupported
     def getBoilerSerial(self):
