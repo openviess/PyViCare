@@ -19,6 +19,7 @@ from PyViCare.PyViCareUtils import (
     PyViCareBrowserOAuthTimeoutReachedError,
     PyViCareInvalidCredentialsError,
     open_private_file,
+    restrict_to_owner,
 )
 
 logger = logging.getLogger(__name__)
@@ -82,7 +83,7 @@ class ViCareBrowserOAuthManager(AbstractViCareOAuthManager):
             logger.debug("Timeout reached")
             raise PyViCareBrowserOAuthTimeoutReachedError()
 
-        logger.debug("Location: %s", location)
+        logger.debug("Callback received")
 
         oauth_session.fetch_token(TOKEN_URL, authorization_response=location, code_verifier=code_verifier)
 
@@ -106,6 +107,7 @@ class ViCareBrowserOAuthManager(AbstractViCareOAuthManager):
         if self.token_file is None or not os.path.isfile(self.token_file):
             return None
 
+        restrict_to_owner(self.token_file)
         with open(self.token_file, mode='r') as json_file:
             token = json.load(json_file)
             logger.info("Token restored from file")

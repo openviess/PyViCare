@@ -30,11 +30,16 @@ def open_private_file(path: str, mode: str = "w"):
     """
     flags = os.O_WRONLY | os.O_CREAT | os.O_TRUNC | getattr(os, "O_BINARY", 0)
     fd = os.open(path, flags, 0o600)
+    restrict_to_owner(path)
+    return os.fdopen(fd, mode)
+
+
+def restrict_to_owner(path: str) -> None:
+    """Best effort, some file systems have no POSIX modes."""
     try:
         os.chmod(path, 0o600)
     except OSError:
         pass
-    return os.fdopen(fd, mode)
 
 
 def time_as_delta(date_time: datetime) -> timedelta:

@@ -7,7 +7,11 @@ from datetime import timedelta
 
 import pytest
 
-from PyViCare.PyViCareUtils import open_private_file, parse_time_as_delta
+from PyViCare.PyViCareUtils import (
+    open_private_file,
+    parse_time_as_delta,
+    restrict_to_owner,
+)
 
 
 class UtilTests(unittest.TestCase):
@@ -38,3 +42,12 @@ class OpenPrivateFileTest(unittest.TestCase):
             self.assertEqual(0o600, stat.S_IMODE(os.stat(path).st_mode))
             with open(path) as f:
                 self.assertEqual("new", f.read())
+
+    def test_restrict_to_owner(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = os.path.join(temp_dir, "token.json")
+            with open(path, "w") as f:
+                f.write("old")
+            os.chmod(path, 0o644)
+            restrict_to_owner(path)
+            self.assertEqual(0o600, stat.S_IMODE(os.stat(path).st_mode))

@@ -22,6 +22,7 @@ from PyViCare.PyViCareUtils import (
     PyViCareInvalidConfigurationError,
     PyViCareInvalidCredentialsError,
     open_private_file,
+    restrict_to_owner,
 )
 
 logger = logging.getLogger(__name__)
@@ -187,6 +188,7 @@ class ViCareOAuthManager(AbstractViCareOAuthManager):
             return None
 
         logger.info("Token file exists")
+        restrict_to_owner(token_file)
         with suppress(UnpicklingError), open(token_file, mode='rb') as binary_file:
             s_token = pickle.load(binary_file)
             logger.info("Token restored from file")
