@@ -3,7 +3,6 @@ from typing import Any
 
 from PyViCare.PyViCareEvent import EVENT_TYPE_DEVICE_ERROR, ViCareEvent
 from PyViCare.PyViCareService import ViCareDeviceAccessor, ViCareService, hasRoles
-from PyViCare.PyViCareServiceViaGateway import filter_features_for_device
 from PyViCare.PyViCareUtils import (
     PyViCareNotSupportedFeatureError,
     handleAPICommandErrors,
@@ -39,14 +38,13 @@ class Device:
         A device that does keeps its errors in the event history, also when
         it offers no ``device.messages.errors.raw``. Older devices report only
         a ``device.messages.logbook``.
+
+        Looks only at the features already loaded, so it never calls the API:
+        ask after the features were fetched.
         """
-        try:
-            features = self.service.fetch_all_features(self.accessor)
-        except PyViCareNotSupportedFeatureError:
-            return False
         return any(
             feature.get("feature", "").startswith("device.messages.")
-            for feature in filter_features_for_device(features.get("data", []), self.accessor.device_id))
+            for feature in self.service.loaded_features(self.accessor))
 
     @handleNotSupported
     def getDeviceErrors(self) -> list[Any]:

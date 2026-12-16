@@ -46,6 +46,12 @@ class ViCareCachedServiceBase(ViCareService):
         # cache the following getProperty calls read from
         return self._get_or_update_cache(accessor)
 
+    def loaded_features(self, accessor: ViCareDeviceAccessor) -> list[dict[str, Any]]:
+        # the cached features, also when stale; never fetches
+        with self._cacheLock:
+            data = self._cache
+        return [] if data is None else self._extract_entities(data, accessor)
+
     def setProperty(self, accessor: ViCareDeviceAccessor, property_name: str, action: str, data: Any) -> Any:
         response = super().setProperty(accessor, property_name, action, data)
         self.clear_cache()
