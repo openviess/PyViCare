@@ -115,6 +115,13 @@ class ViCareService:
             url = f'/features/installations/{accessor.id}/gateways/{accessor.serial}/features/'
         return self.oauth_manager.get(url)
 
+    def loaded_features(self, accessor: ViCareDeviceAccessor) -> list[dict[str, Any]]:  # pylint: disable=unused-argument
+        """Return the device's features already loaded, without calling the API.
+
+        This service keeps nothing, so there are none.
+        """
+        return []
+
     def reboot_gateway(self, accessor: ViCareDeviceAccessor) -> Any:
         url = f'/equipment/installations/{accessor.id}/gateways/{accessor.serial}/reboot'
         data = "{}"

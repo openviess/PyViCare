@@ -66,6 +66,26 @@ asks the API for its gateway serial and filters the page by device id, so
 `limit` counts that gateway's events. Paging and other event types are on
 `device.service.fetch_events()`.
 
+To tell which errors of a device stand, pass a page to `active_errors()`. An
+error stands while its newest event on the page is a raise; once the raise has
+dropped off the end of the page, the error no longer counts:
+
+```python
+from PyViCare.PyViCareErrorHistory import active_errors
+
+page = device.service.fetch_events(
+    device.accessor, "device-error", gateway_serials=device.accessor.serial, limit=100)
+print([event.error_code for event in active_errors(page.events, device.accessor.device_id)])
+```
+
+`chronological()` orders events oldest first, keeping a raise and the clear of
+the same second in the order they happened.
+
+`device.reportsDeviceMessages()` tells whether a device reports messages, such
+as errors, to the cloud. Its errors then reach the event history, also when the
+device offers no `device.messages.errors.raw`. It looks only at the features
+already loaded and never calls the API, so ask after a fetch.
+
 `getDeviceStatusMessages()`, `getDeviceServiceMessages()` and
 `getDeviceInfoMessages()` return the current status, service and info messages
 the same way `getDeviceErrors()` returns the errors, each entry with

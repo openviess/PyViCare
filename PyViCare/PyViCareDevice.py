@@ -32,6 +32,20 @@ class Device:
     def getSerial(self):
         return self.getProperty("device.serial")["properties"]["value"]["value"]
 
+    def reportsDeviceMessages(self) -> bool:
+        """Whether the device reports messages, such as errors, to the cloud.
+
+        A device that does keeps its errors in the event history, also when
+        it offers no ``device.messages.errors.raw``. Older devices report only
+        a ``device.messages.logbook``.
+
+        Looks only at the features already loaded, so it never calls the API:
+        ask after the features were fetched.
+        """
+        return any(
+            feature.get("feature", "").startswith("device.messages.")
+            for feature in self.service.loaded_features(self.accessor))
+
     @handleNotSupported
     def getDeviceErrors(self) -> list[Any]:
         return list[Any](self.getProperty("device.messages.errors.raw")["properties"]["entries"]["value"])

@@ -43,5 +43,8 @@ class ViCareServiceMock:
     def fetch_all_features(self, _accessor: ViCareDeviceAccessor):
         return self.testData
 
+    def loaded_features(self, _accessor: ViCareDeviceAccessor):
+        return self.testData["data"]
+
     def hasRoles(self, _requested_roles):
         return False
