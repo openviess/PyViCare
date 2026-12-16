@@ -21,6 +21,8 @@ from PyViCare.PyViCareAbstractOAuthManager import (
 from PyViCare.PyViCareUtils import (
     PyViCareInvalidConfigurationError,
     PyViCareInvalidCredentialsError,
+    open_private_file,
+    restrict_to_owner,
 )
 
 logger = logging.getLogger(__name__)
@@ -157,7 +159,7 @@ class ViCareOAuthManager(AbstractViCareOAuthManager):
         if oauth_session.token is None:
             raise PyViCareInvalidCredentialsError()
 
-        logger.debug("Token received: %s",oauth_session.token)
+        logger.debug("Token received, expires at %s", oauth_session.token.get("expires_at"))
         self.__serialize_token(oauth_session.token, token_file)
         logger.info("New token created")
         return oauth_session
@@ -174,7 +176,7 @@ class ViCareOAuthManager(AbstractViCareOAuthManager):
             logger.debug("Skip serial, no file provided.")
             return
 
-        with open(token_file, mode='wb') as binary_file:
+        with open_private_file(token_file, mode='wb') as binary_file:
             pickle.dump(oauth, binary_file)
 
         logger.info("Token serialized to %s", token_file)
@@ -186,6 +188,7 @@ class ViCareOAuthManager(AbstractViCareOAuthManager):
             return None
 
         logger.info("Token file exists")
+        restrict_to_owner(token_file)
         with suppress(UnpicklingError), open(token_file, mode='rb') as binary_file:
             s_token = pickle.load(binary_file)
             logger.info("Token restored from file")

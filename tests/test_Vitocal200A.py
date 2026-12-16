@@ -16,6 +16,12 @@ class Vitocal200ASystemController(unittest.TestCase):
     def test_getAvailableCircuits(self):
         self.assertEqual(self.device.getAvailableCircuits(), ['0'])
 
+    def test_getConfiguredPressure(self):
+        self.assertEqual(self.device.getDefaultPressure(), 1.5)
+        self.assertEqual(self.device.getNormalPressureDelta(), 0.5)
+        self.assertEqual(self.device.getMaximumPressure(), 2.7)
+        self.assertEqual(self.device.getPressureErrorThreshold(), 3)
+
     def test_getActiveMode(self):
         self.assertEqual(self.device.circuits[0].getActiveMode(), 'heating')
 

@@ -127,6 +127,13 @@ class Vitocal250ATwoCircuits(unittest.TestCase):
         self.assertEqual(self.service.setPropertyData[0]['action'], 'setEnabled')
         self.assertEqual(self.service.setPropertyData[0]['data'], {'enabled': False})
 
+    def test_activateDomesticHotWaterHygiene(self):
+        # This device serves setActive, which is preferred over activate.
+        self.device.activateDomesticHotWaterHygiene()
+        self.assertEqual(self.service.setPropertyData[0]['property_name'], 'heating.dhw.hygiene')
+        self.assertEqual(self.service.setPropertyData[0]['action'], 'setActive')
+        self.assertEqual(self.service.setPropertyData[0]['data'], {'active': True})
+
     def test_setDomesticHotWaterHygieneTriggerDaily(self):
         self.device.setDomesticHotWaterHygieneTriggerDaily(4, 30)
         self.assertEqual(self.service.setPropertyData[0]['property_name'], 'heating.dhw.hygiene.trigger')
