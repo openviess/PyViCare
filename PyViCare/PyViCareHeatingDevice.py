@@ -1185,7 +1185,7 @@ class HeatingCircuit(HeatingDeviceWithComponent):
         delta_outside_inside = outside - inside
         target_supply = self.device.get_heat_curve_formular()(delta_outside_inside, inside, shift, slope)
 
-        if all_set([min_value, max_value]):
+        if min_value is not None and max_value is not None:
             target_supply = max(min_value, min(target_supply, max_value))
 
         return float(round(target_supply, 1))
