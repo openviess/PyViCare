@@ -77,10 +77,11 @@ def _event_query_limit(limit: int | None) -> int | None:
 
 
 class ViCareDeviceAccessor:
-    def __init__(self, _id: int, serial: str, device_id: str) -> None:
+    def __init__(self, _id: int, serial: str, device_id: str, is_gateway: bool = False) -> None:
         self.id = _id
         self.serial = serial
         self.device_id = device_id
+        self.is_gateway = is_gateway
 
 class ViCareService:
     def __init__(self, oauth_manager: AbstractViCareOAuthManager, roles: list[str]) -> None:
