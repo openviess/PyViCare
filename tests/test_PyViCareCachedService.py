@@ -71,6 +71,39 @@ class PyViCareCachedServiceTest(unittest.TestCase):
 
         self.assertEqual(self.oauth_mock.get.call_count, 2)
 
+    def test_cache_expires_when_the_next_read_is_a_day_later(self):
+        with now_is('2000-01-01 00:00:00'):
+            self.service.getProperty(self.accessor, "someprop")
+
+        # polled once a day, 30 seconds late
+        with now_is('2000-01-02 00:00:30'):
+            self.service.getProperty(self.accessor, "someprop")
+
+        self.assertEqual(self.oauth_mock.get.call_count, 2)
+
+    def test_cache_duration_of_a_day_expires(self):
+        service = ViCareCachedService(self.oauth_mock, [], 24 * 60 * 60)
+        with now_is('2000-01-01 00:00:00'):
+            service.getProperty(self.accessor, "someprop")
+
+        with now_is('2000-01-01 23:59:59'):
+            service.getProperty(self.accessor, "someprop")
+        self.assertEqual(self.oauth_mock.get.call_count, 1)
+
+        with now_is('2000-01-05 12:00:00'):
+            service.getProperty(self.accessor, "someprop")
+        self.assertEqual(self.oauth_mock.get.call_count, 2)
+
+    def test_cache_expires_when_the_clock_is_set_back(self):
+        # end of daylight saving time, the timer uses the local time
+        with now_is('2000-10-29 02:59:50'):
+            self.service.getProperty(self.accessor, "someprop")
+
+        with now_is('2000-10-29 02:00:00'):
+            self.service.getProperty(self.accessor, "someprop")
+
+        self.assertEqual(self.oauth_mock.get.call_count, 2)
+
     def test_setProperty_invalidateCache(self):
         # freeze time
         with now_is('2000-01-01 00:00:00'):
