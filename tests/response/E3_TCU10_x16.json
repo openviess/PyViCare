@@ -1,0 +1,90 @@
+{
+  "data": [
+    {
+      "apiVersion": 1,
+      "commands": {},
+      "deviceId": "gateway",
+      "feature": "tcu.features.eebus",
+      "gatewayId": "################",
+      "isEnabled": true,
+      "isReady": true,
+      "properties": {
+        "active": {
+          "type": "boolean",
+          "value": false
+        }
+      },
+      "timestamp": "2026-12-20T05:49:58.415Z",
+      "uri": "https://api.viessmann-climatesolutions.com/iot/v2/features/installations/#######/gateways/################/devices/gateway/features/tcu.features.eebus"
+    },
+    {
+      "apiVersion": 1,
+      "commands": {},
+      "deviceId": "gateway",
+      "feature": "tcu.features.hems",
+      "gatewayId": "################",
+      "isEnabled": true,
+      "isReady": true,
+      "properties": {
+        "active": {
+          "type": "boolean",
+          "value": false
+        }
+      },
+      "timestamp": "2026-12-20T05:49:58.415Z",
+      "uri": "https://api.viessmann-climatesolutions.com/iot/v2/features/installations/#######/gateways/################/devices/gateway/features/tcu.features.hems"
+    },
+    {
+      "apiVersion": 1,
+      "commands": {},
+      "deviceId": "gateway",
+      "feature": "tcu.features.solarLog",
+      "gatewayId": "################",
+      "isEnabled": true,
+      "isReady": true,
+      "properties": {
+        "active": {
+          "type": "boolean",
+          "value": false
+        }
+      },
+      "timestamp": "2026-12-20T05:49:58.415Z",
+      "uri": "https://api.viessmann-climatesolutions.com/iot/v2/features/installations/#######/gateways/################/devices/gateway/features/tcu.features.solarLog"
+    },
+    {
+      "apiVersion": 1,
+      "commands": {},
+      "deviceId": "gateway",
+      "feature": "tcu.features.wirelessRemoteController",
+      "gatewayId": "################",
+      "isEnabled": true,
+      "isReady": true,
+      "properties": {
+        "active": {
+          "type": "boolean",
+          "value": true
+        }
+      },
+      "timestamp": "2026-12-20T05:49:58.415Z",
+      "uri": "https://api.viessmann-climatesolutions.com/iot/v2/features/installations/#######/gateways/################/devices/gateway/features/tcu.features.wirelessRemoteController"
+    },
+    {
+      "apiVersion": 1,
+      "commands": {},
+      "deviceId": "gateway",
+      "feature": "tcu.wifi",
+      "gatewayId": "################",
+      "isEnabled": true,
+      "isReady": true,
+      "properties": {
+        "strength": {
+          "type": "number",
+          "unit": "",
+          "value": -50
+        }
+      },
+      "timestamp": "2026-12-20T05:49:58.415Z",
+      "uri": "https://api.viessmann-climatesolutions.com/iot/v2/features/installations/#######/gateways/################/devices/gateway/features/tcu.wifi"
+    }
+  ]
+}

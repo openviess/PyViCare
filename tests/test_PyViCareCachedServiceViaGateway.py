@@ -52,8 +52,10 @@ class PyViCareCachedServiceViaGatewayTest(unittest.TestCase):
             r2 = self.service.fetch_all_features(self.accessor2)
             r3 = self.service.fetch_all_features(self.accessor1)
         self.assertEqual(self.oauth_mock.get.call_count, 1)
-        self.assertEqual(r1, r2)
         self.assertEqual(r1, r3)
+        # each caller gets the features of its own device
+        self.assertEqual([f["uri"] for f in r1["data"]], [BULK_RESPONSE["data"][0]["uri"]])
+        self.assertEqual([f["uri"] for f in r2["data"]], [BULK_RESPONSE["data"][1]["uri"]])
 
     def test_two_devices_share_single_bulk_fetch(self):
         with now_is('2000-01-01 00:00:00'):
