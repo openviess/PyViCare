@@ -1,6 +1,6 @@
 import logging
 import threading
-from datetime import datetime
+from datetime import datetime, timedelta
 from typing import Any
 
 from PyViCare.PyViCareService import ViCareDeviceAccessor, ViCareService, readFeature
@@ -99,7 +99,12 @@ class ViCareCachedServiceBase(ViCareService):
             return self._cache
 
     def is_cache_invalid(self) -> bool:
-        return self._lastFetchTime is None or (ViCareTimer().now() - self._lastFetchTime).seconds > self._cacheDuration
+        if self._lastFetchTime is None:
+            return True
+        # whole seconds, not timedelta.seconds, which starts again at 0 after a day
+        age = (ViCareTimer().now() - self._lastFetchTime) // timedelta(seconds=1)
+        # the age is negative when the local clock was set back, e.g. at the end of DST
+        return not 0 <= age <= self._cacheDuration
 
     def clear_cache(self):
         with self._cacheLock:
