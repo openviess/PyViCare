@@ -8,7 +8,11 @@ from PyViCare.PyViCareCachedService import ViCareCachedService
 from PyViCare.PyViCareCachedServiceViaGateway import ViCareCachedServiceViaGateway
 from PyViCare.PyViCareDeviceConfig import PyViCareDeviceConfig
 from PyViCare.PyViCareOAuthManager import ViCareOAuthManager
-from PyViCare.PyViCareService import ViCareDeviceAccessor, ViCareService
+from PyViCare.PyViCareService import (
+    ViCareDeviceAccessor,
+    ViCareService,
+    is_gateway_role,
+)
 from PyViCare.PyViCareServiceViaGateway import ViCareServiceViaGateway
 from PyViCare.PyViCareUtils import PyViCareInvalidDataError
 
@@ -83,7 +87,7 @@ class PyViCare:
                 shared_service = self.__buildGatewayService() if self.viaGateway else None
                 for device in gateway.devices:
                     accessor = ViCareDeviceAccessor(
-                        installation.id, gateway.serial, device.id)
+                        installation.id, gateway.serial, device.id, is_gateway_role(device.roles))
                     service = shared_service if shared_service is not None else self.__buildService(device.roles)
 
                     logger.info("Device found: %s (type=%s)", device.modelId, device.deviceType)

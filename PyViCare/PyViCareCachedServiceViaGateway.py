@@ -6,7 +6,8 @@ from PyViCare.PyViCareCachedServiceBase import ViCareCachedServiceBase
 from PyViCare.PyViCareService import ViCareDeviceAccessor
 from PyViCare.PyViCareServiceViaGateway import (
     ViCareServiceViaGateway,
-    filter_features_for_device,
+    features_for_accessor,
+    payload_for_accessor,
 )
 
 logger = logging.getLogger(__name__)
@@ -25,8 +26,11 @@ class ViCareCachedServiceViaGateway(ViCareCachedServiceBase, ViCareServiceViaGat
         ViCareServiceViaGateway.__init__(self, oauth_manager)
         self._init_cache(cacheDuration)
 
+    def fetch_all_features(self, accessor: ViCareDeviceAccessor) -> Any:
+        return payload_for_accessor(self._get_or_update_cache(accessor), accessor)
+
     def _fetch_uncached(self, accessor: ViCareDeviceAccessor) -> Any:
-        return ViCareServiceViaGateway.fetch_all_features(self, accessor)
+        return self._fetch_bulk(accessor)
 
     def _extract_entities(self, data: dict, accessor: ViCareDeviceAccessor) -> list[dict[str, Any]]:
-        return filter_features_for_device(data["data"], accessor.device_id)
+        return features_for_accessor(data["data"], accessor)
