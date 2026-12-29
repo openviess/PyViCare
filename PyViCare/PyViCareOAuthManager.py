@@ -101,7 +101,7 @@ def obtain_token_via_basic_auth_pkce(
         logger.warning("Token exchange failed")
         return {}
 
-    return dict(oauth.token)
+    return dict(oauth.token or {})
 
 
 class ViCareOAuthManager(AbstractViCareOAuthManager):
