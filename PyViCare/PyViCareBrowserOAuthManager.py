@@ -114,4 +114,9 @@ class ViCareBrowserOAuthManager(AbstractViCareOAuthManager):
             return OAuth2Session(self.client_id, token=token)
 
     def renewToken(self) -> None:  # type: ignore
-        self.oauth_session.refresh_token(TOKEN_URL)
+        token = self.oauth_session.refresh_token(TOKEN_URL)
+        try:
+            self.__storeToken(token)
+        except OSError:
+            # the session already uses the new token, so requests still work
+            logger.warning("Could not store the renewed token", exc_info=True)
