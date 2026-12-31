@@ -99,6 +99,14 @@ class PyViCareServiceTest(unittest.TestCase):
         self.manager.get("/")
         self.oauth_mock.renewToken.assert_called_once()
 
+    def test_get_renews_only_once_if_new_token_is_rejected(self):
+        self.oauth_mock.get.return_value = FakeResponse(
+            'response/errors/expired_token.json')
+
+        with self.assertRaises(PyViCareInternalServerError):
+            self.manager.get("/")
+        self.oauth_mock.renewToken.assert_called_once()
+
     def test_post_raiseratelimit_ifthatreponse(self):
         self.oauth_mock.post.return_value = FakeResponse(
             'response/errors/rate_limit.json')
@@ -162,6 +170,14 @@ class PyViCareServiceTest(unittest.TestCase):
             FakeResponse('response/Vitodens200W.json')  # second call success
         ]
         self.manager.post("/", "some")
+        self.oauth_mock.renewToken.assert_called_once()
+
+    def test_post_renews_only_once_if_new_token_is_rejected(self):
+        self.oauth_mock.post.return_value = FakeResponse(
+            'response/errors/expired_token.json')
+
+        with self.assertRaises(PyViCareInternalServerError):
+            self.manager.post("/", "some")
         self.oauth_mock.renewToken.assert_called_once()
 
 

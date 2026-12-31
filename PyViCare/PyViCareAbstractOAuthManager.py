@@ -1,5 +1,6 @@
 import logging
 from abc import abstractmethod
+from collections.abc import Callable
 from typing import Any
 
 from authlib.integrations.base_client import InvalidTokenError, TokenExpiredError
@@ -43,7 +44,25 @@ class AbstractViCareOAuthManager:
     def renewToken(self) -> None:
         return
 
+    def __with_token_renewal(self, request: Callable[[], Any]) -> Any:
+        try:
+            return request()
+        except (TokenExpiredError, InvalidTokenError):
+            self.renewToken()
+
+        try:
+            return request()
+        except (TokenExpiredError, InvalidTokenError) as e:
+            # The renewal worked, so the credentials are fine
+            raise PyViCareInternalServerError(
+                {"statusCode": 401,
+                 "message": "Token rejected after renewal",
+                 "viErrorId": "n/a"}) from e
+
     def get(self, url: str) -> Any:
+        return self.__with_token_renewal(lambda: self.__get(url))
+
+    def __get(self, url: str) -> Any:
         try:
             logger.debug(self.__oauth)
             raw_response = self.__oauth.get(f"{API_BASE_URL}{url}", timeout=31)
@@ -56,12 +75,6 @@ class AbstractViCareOAuthManager:
             self.__handle_not_paid_for(response)
             self.__handle_server_error(response)
             return response
-        except TokenExpiredError:
-            self.renewToken()
-            return self.get(url)
-        except InvalidTokenError:
-            self.renewToken()
-            return self.get(url)
         except OSError as e:
             raise PyViCareInternalServerError(
                 {"statusCode": 0,
@@ -129,6 +142,9 @@ class AbstractViCareOAuthManager:
         result: json
             json representation of the answer
         """
+        return self.__with_token_renewal(lambda: self.__post(url, data))
+
+    def __post(self, url, data) -> Any:
         headers = {"Content-Type": "application/json",
                    "Accept": "application/vnd.siren+json"}
         try:
@@ -141,12 +157,6 @@ class AbstractViCareOAuthManager:
             self.__handle_rate_limit(response)
             self.__handle_command_error(response)
             return response
-        except TokenExpiredError:
-            self.renewToken()
-            return self.post(url, data)
-        except InvalidTokenError:
-            self.renewToken()
-            return self.post(url, data)
         except OSError as e:
             raise PyViCareInternalServerError(
                 {"statusCode": 0,
