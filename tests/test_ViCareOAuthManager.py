@@ -7,12 +7,15 @@ from authlib.integrations.base_client.errors import OAuthError
 
 from PyViCare.PyViCareOAuthManager import (
     AbstractViCareOAuthManager,
+    ViCareOAuthManager,
     obtain_token_via_basic_auth_pkce,
 )
 from PyViCare.PyViCareUtils import (
     PyViCareCommandError,
     PyViCareDeviceCommunicationError,
     PyViCareInternalServerError,
+    PyViCareInvalidConfigurationError,
+    PyViCareInvalidCredentialsError,
     PyViCareRateLimitError,
 )
 from tests.helper import readJson
@@ -179,6 +182,41 @@ class PyViCareServiceTest(unittest.TestCase):
         with self.assertRaises(PyViCareInternalServerError):
             self.manager.post("/", "some")
         self.oauth_mock.renewToken.assert_called_once()
+
+
+class PasswordLoginTest(unittest.TestCase):
+
+    def _login(self, response):
+        with patch('PyViCare.PyViCareOAuthManager.requests.post', return_value=response):
+            return ViCareOAuthManager('user', 'password', 'client_id', None)
+
+    def test_login_exchanges_code_for_token(self):
+        token = {'access_token': 'access-token', 'token_type': 'Bearer'}
+        redirect = Mock(status_code=302, headers={'Location': 'vicare://oauth-callback/everest?code=code'})
+
+        with patch.object(
+            requests.Session, 'request',
+            return_value=Mock(status_code=200, json=Mock(return_value=token)),
+        ) as request:
+            manager = self._login(redirect)
+
+        self.assertEqual('code', request.call_args.kwargs['data']['code'])
+        self.assertEqual('access-token', manager.oauth_session.token['access_token'])
+
+    def test_server_error_is_not_reported_as_invalid_credentials(self):
+        with self.assertRaises(PyViCareInternalServerError) as context:
+            self._login(Mock(status_code=503, headers={}))
+        self.assertIn('503', context.exception.message)
+
+    def test_missing_redirect_is_reported_as_invalid_credentials(self):
+        with self.assertRaises(PyViCareInvalidCredentialsError):
+            self._login(Mock(status_code=200, headers={}))
+
+    def test_unauthorized_is_reported_as_invalid_configuration(self):
+        response = Mock(status_code=401, headers={})
+        response.json.return_value = {'error': 'invalid_client', 'error_description': 'unknown client'}
+        with self.assertRaises(PyViCareInvalidConfigurationError):
+            self._login(response)
 
 
 @pytest.mark.filterwarnings(

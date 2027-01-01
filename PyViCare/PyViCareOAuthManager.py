@@ -20,6 +20,7 @@ from PyViCare.PyViCareAbstractOAuthManager import (
     AbstractViCareOAuthManager,
 )
 from PyViCare.PyViCareUtils import (
+    PyViCareInternalServerError,
     PyViCareInvalidConfigurationError,
     PyViCareInvalidCredentialsError,
     open_private_file,
@@ -150,6 +151,12 @@ class ViCareOAuthManager(AbstractViCareOAuthManager):
 
         if response.status_code == 401:
             raise PyViCareInvalidConfigurationError(response.json())
+
+        if response.status_code >= 500:
+            raise PyViCareInternalServerError(
+                {"statusCode": response.status_code,
+                 "message": "Login failed",
+                 "viErrorId": "n/a"})
 
         if 'Location' not in response.headers:
             logger.debug('Response: %s', response)
