@@ -3,6 +3,7 @@ from abc import abstractmethod
 from collections.abc import Callable
 from typing import Any
 
+import requests
 from authlib.integrations.base_client import InvalidTokenError, TokenExpiredError
 from authlib.integrations.requests_client import OAuth2Session
 
@@ -21,6 +22,9 @@ logger.addHandler(logging.NullHandler())
 API_BASE_URL = 'https://api.viessmann-climatesolutions.com/iot/v2'
 AUTHORIZE_URL = 'https://iam.viessmann-climatesolutions.com/idp/v3/authorize'
 TOKEN_URL = 'https://iam.viessmann-climatesolutions.com/idp/v3/token'
+
+# seconds to wait for an answer, requests itself would wait forever
+REQUEST_TIMEOUT = 31
 
 SCOPE_IOT = "IoT"
 SCOPE_USER = "User"
@@ -48,7 +52,14 @@ class AbstractViCareOAuthManager:
         try:
             return request()
         except (TokenExpiredError, InvalidTokenError):
-            self.renewToken()
+            try:
+                self.renewToken()
+            except requests.RequestException as e:
+                # e.g. a timeout, says nothing about the credentials
+                raise PyViCareInternalServerError(
+                    {"statusCode": 0,
+                     "message": str(e),
+                     "viErrorId": "n/a"}) from e
 
         try:
             return request()
@@ -65,7 +76,7 @@ class AbstractViCareOAuthManager:
     def __get(self, url: str) -> Any:
         try:
             logger.debug(self.__oauth)
-            raw_response = self.__oauth.get(f"{API_BASE_URL}{url}", timeout=31)
+            raw_response = self.__oauth.get(f"{API_BASE_URL}{url}", timeout=REQUEST_TIMEOUT)
             self.__raise_on_non_json_error(raw_response)
             response = raw_response.json()
             logger.debug("Response to get request: %s", response)
@@ -149,7 +160,7 @@ class AbstractViCareOAuthManager:
                    "Accept": "application/vnd.siren+json"}
         try:
             raw_response = self.__oauth.post(
-                f"{API_BASE_URL}{url}", data, headers=headers)
+                f"{API_BASE_URL}{url}", data, headers=headers, timeout=REQUEST_TIMEOUT)
             self.__raise_on_non_json_error(raw_response)
             response = raw_response.json()
             logger.debug("Response to post request: %s", response)

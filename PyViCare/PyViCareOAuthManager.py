@@ -12,6 +12,7 @@ from authlib.integrations.requests_client import OAuth2Session
 
 from PyViCare.PyViCareAbstractOAuthManager import (
     AUTHORIZE_URL,
+    REQUEST_TIMEOUT,
     SCOPE_IOT,
     SCOPE_OFFLINE_ACCESS,
     SCOPE_USER,
@@ -145,7 +146,7 @@ class ViCareOAuthManager(AbstractViCareOAuthManager):
 
         header = {'Content-Type': 'application/x-www-form-urlencoded'}
         response = requests.post(
-            authorization_url, headers=header, auth=(username, password), allow_redirects=False)
+            authorization_url, headers=header, auth=(username, password), allow_redirects=False, timeout=REQUEST_TIMEOUT)
 
         if response.status_code == 401:
             raise PyViCareInvalidConfigurationError(response.json())
@@ -154,7 +155,8 @@ class ViCareOAuthManager(AbstractViCareOAuthManager):
             logger.debug('Response: %s', response)
             raise PyViCareInvalidCredentialsError()
 
-        oauth_session.fetch_token(TOKEN_URL, authorization_response=response.headers['Location'], code_verifier=code_verifier)
+        oauth_session.fetch_token(
+            TOKEN_URL, authorization_response=response.headers['Location'], code_verifier=code_verifier, timeout=REQUEST_TIMEOUT)
 
         if oauth_session.token is None:
             raise PyViCareInvalidCredentialsError()
