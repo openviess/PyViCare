@@ -9,6 +9,7 @@ from authlib.integrations.requests_client import OAuth2Session
 
 from PyViCare.PyViCareAbstractOAuthManager import (
     AUTHORIZE_URL,
+    REQUEST_TIMEOUT,
     SCOPE_IOT,
     SCOPE_OFFLINE_ACCESS,
     SCOPE_USER,
@@ -85,7 +86,8 @@ class ViCareBrowserOAuthManager(AbstractViCareOAuthManager):
 
         logger.debug("Callback received")
 
-        oauth_session.fetch_token(TOKEN_URL, authorization_response=location, code_verifier=code_verifier)
+        oauth_session.fetch_token(
+            TOKEN_URL, authorization_response=location, code_verifier=code_verifier, timeout=REQUEST_TIMEOUT)
 
         if oauth_session.token is None:
             raise PyViCareInvalidCredentialsError()
@@ -114,7 +116,7 @@ class ViCareBrowserOAuthManager(AbstractViCareOAuthManager):
             return OAuth2Session(self.client_id, token=token)
 
     def renewToken(self) -> None:  # type: ignore
-        token = self.oauth_session.refresh_token(TOKEN_URL)
+        token = self.oauth_session.refresh_token(TOKEN_URL, timeout=REQUEST_TIMEOUT)
         try:
             self.__storeToken(token)
         except OSError:
