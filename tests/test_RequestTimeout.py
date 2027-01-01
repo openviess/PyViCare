@@ -7,7 +7,7 @@ import tempfile
 import threading
 import time
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import requests
 
@@ -69,7 +69,7 @@ class RequestTimeoutTest(unittest.TestCase):
             pickle.dump(self._token(expired), binary_file)
         return ViCareOAuthManager('user', 'password', 'client_id', self.token_file)
 
-    def _assert_times_out(self, request):
+    def _run_until_timeout(self, request):
         errors = []
 
         def run():
@@ -84,8 +84,12 @@ class RequestTimeoutTest(unittest.TestCase):
         thread.join(10)
 
         self.assertFalse(thread.is_alive(), 'the request has no timeout')
-        self.assertIsInstance(errors[0], PyViCareInternalServerError)
-        self.assertIn('timed out', errors[0].message)
+        return errors[0]
+
+    def _assert_times_out(self, request):
+        error = self._run_until_timeout(request)
+        self.assertIsInstance(error, PyViCareInternalServerError)
+        self.assertIn('timed out', error.message)
 
     def test_get(self):
         manager = self._browser_manager(expired=False)
@@ -102,3 +106,20 @@ class RequestTimeoutTest(unittest.TestCase):
     def test_token_renewal_with_password(self):
         manager = self._password_manager(expired=True)
         self._assert_times_out(lambda: manager.get('/'))
+
+    def test_token_exchange_of_password_login(self):
+        redirect = Mock(status_code=302, headers={'Location': 'vicare://oauth-callback/everest?code=code'})
+        self._patch(f'{MODULES[1]}.requests.post', Mock(return_value=redirect))
+
+        error = self._run_until_timeout(
+            lambda: ViCareOAuthManager('user', 'password', 'client_id', self.token_file))
+        self.assertIsInstance(error, requests.Timeout)
+
+    def test_token_exchange_of_browser_login(self):
+        self._patch(f'{MODULES[2]}.webbrowser.open', Mock())
+        self._patch(f'{MODULES[2]}.HTTPServer', lambda _, handler: Mock(handle_request=handler))
+        self._patch(f'{MODULES[2]}.ViCareBrowserOAuthManager.Serv', lambda callback: callback('/?code=code'))
+
+        error = self._run_until_timeout(
+            lambda: ViCareBrowserOAuthManager('client_id', self.token_file))
+        self.assertIsInstance(error, requests.Timeout)
